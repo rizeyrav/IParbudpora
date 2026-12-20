@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 using IParbudpora.Api.Configuration;
+using IParbudpora.Api.Contracts.Responses;
 
 namespace IParbudpora.Api.Controllers;
 
@@ -15,13 +16,21 @@ public class LoginController : ControllerBase
         _options = options.Value;
     }
     [HttpGet]
+
     public IActionResult Get()
     {
-        return Ok( new
+        var data = new
         {
             Status = "Success",
             Application = _options.Name,
             Version = _options.Version
-        });
+        };
+
+        var response = ApiResponse<object>.Ok(
+            data: data,
+            message: "Login berhasil.",
+            traceId: HttpContext.TraceIdentifier);
+
+        return Ok(response);
     }
 }

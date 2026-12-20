@@ -6,7 +6,7 @@
         "type": "project",
         "framework": ".NETCoreApp,Version=v11.0",
         "dependencies": {
-          "IParbudpora.Domain": "1.0.0"
+          "Iparbudpora.Domain": "1.0.0"
         },
         "compile": {
           "bin/placeholder/IParbudpora.Application.dll": {}
@@ -15,14 +15,14 @@
           "bin/placeholder/IParbudpora.Application.dll": {}
         }
       },
-      "IParbudpora.Domain/1.0.0": {
+      "Iparbudpora.Domain/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v11.0",
         "compile": {
-          "bin/placeholder/IParbudpora.Domain.dll": {}
+          "bin/placeholder/Iparbudpora.Domain.dll": {}
         },
         "runtime": {
-          "bin/placeholder/IParbudpora.Domain.dll": {}
+          "bin/placeholder/Iparbudpora.Domain.dll": {}
         }
       },
       "IParbudpora.Infrastructure/1.0.0": {
@@ -46,10 +46,10 @@
       "path": "../IParbudpora.Application/IParbudpora.Application.csproj",
       "msbuildProject": "../IParbudpora.Application/IParbudpora.Application.csproj"
     },
-    "IParbudpora.Domain/1.0.0": {
+    "Iparbudpora.Domain/1.0.0": {
       "type": "project",
-      "path": "../IParbudpora.Domain/IParbudpora.Domain.csproj",
-      "msbuildProject": "../IParbudpora.Domain/IParbudpora.Domain.csproj"
+      "path": "../IParbudpora.Domain/Iparbudpora.Domain.csproj",
+      "msbuildProject": "../IParbudpora.Domain/Iparbudpora.Domain.csproj"
     },
     "IParbudpora.Infrastructure/1.0.0": {
       "type": "project",

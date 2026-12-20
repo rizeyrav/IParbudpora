@@ -16,7 +16,7 @@
       },
       "IParbudpora.Application/1.0.0": {
         "dependencies": {
-          "IParbudpora.Domain": "1.0.0"
+          "Iparbudpora.Domain": "1.0.0"
         },
         "runtime": {
           "IParbudpora.Application.dll": {
@@ -25,9 +25,9 @@
           }
         }
       },
-      "IParbudpora.Domain/1.0.0": {
+      "Iparbudpora.Domain/1.0.0": {
         "runtime": {
-          "IParbudpora.Domain.dll": {
+          "Iparbudpora.Domain.dll": {
             "assemblyVersion": "1.0.0.0",
             "fileVersion": "1.0.0.0"
           }
@@ -46,7 +46,7 @@
       "serviceable": false,
       "sha512": ""
     },
-    "IParbudpora.Domain/1.0.0": {
+    "Iparbudpora.Domain/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
