@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v11.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v11.0": {
+      "IParbudpora.Application/1.0.0": {
+        "dependencies": {
+          "IParbudpora.Domain": "1.0.0"
+        },
+        "runtime": {
+          "IParbudpora.Application.dll": {}
+        }
+      },
+      "IParbudpora.Domain/1.0.0": {
+        "runtime": {
+          "IParbudpora.Domain.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "IParbudpora.Application/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "IParbudpora.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

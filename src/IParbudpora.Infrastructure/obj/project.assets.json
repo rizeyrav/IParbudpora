@@ -1,11 +1,48 @@
 {
   "version": 4,
   "targets": {
-    "net11.0": {}
+    "net11.0": {
+      "IParbudpora.Application/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v11.0",
+        "dependencies": {
+          "IParbudpora.Domain": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/IParbudpora.Application.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/IParbudpora.Application.dll": {}
+        }
+      },
+      "IParbudpora.Domain/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v11.0",
+        "compile": {
+          "bin/placeholder/IParbudpora.Domain.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/IParbudpora.Domain.dll": {}
+        }
+      }
+    }
   },
-  "libraries": {},
+  "libraries": {
+    "IParbudpora.Application/1.0.0": {
+      "type": "project",
+      "path": "../IParbudpora.Application/IParbudpora.Application.csproj",
+      "msbuildProject": "../IParbudpora.Application/IParbudpora.Application.csproj"
+    },
+    "IParbudpora.Domain/1.0.0": {
+      "type": "project",
+      "path": "../IParbudpora.Domain/IParbudpora.Domain.csproj",
+      "msbuildProject": "../IParbudpora.Domain/IParbudpora.Domain.csproj"
+    }
+  },
   "projectFileDependencyGroups": {
-    "net11.0": []
+    "net11.0": [
+      "IParbudpora.Application >= 1.0.0"
+    ]
   },
   "packageFolders": {
     "C:\\Users\\saifr\\.nuget\\packages\\": {}
@@ -32,7 +69,11 @@
         "net11.0": {
           "framework": "net11.0",
           "targetAlias": "net11.0",
-          "projectReferences": {}
+          "projectReferences": {
+            "D:\\IParbudpora\\src\\IParbudpora.Application\\IParbudpora.Application.csproj": {
+              "projectPath": "D:\\IParbudpora\\src\\IParbudpora.Application\\IParbudpora.Application.csproj"
+            }
+          }
         }
       },
       "warningProperties": {
