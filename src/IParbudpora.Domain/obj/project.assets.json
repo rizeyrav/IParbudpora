@@ -8,19 +8,19 @@
     "net11.0": []
   },
   "packageFolders": {
-    "C:\\Users\\saifr\\.nuget\\packages\\": {}
+    "C:\\Users\\rifqi\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\IParbudpora\\src\\IParbudpora.Domain\\IParbudpora.Domain.csproj",
+      "projectUniqueName": "E:\\IParbudpora\\src\\IParbudpora.Domain\\IParbudpora.Domain.csproj",
       "projectName": "IParbudpora.Domain",
-      "projectPath": "D:\\IParbudpora\\src\\IParbudpora.Domain\\IParbudpora.Domain.csproj",
-      "packagesPath": "C:\\Users\\saifr\\.nuget\\packages\\",
-      "outputPath": "D:\\IParbudpora\\src\\IParbudpora.Domain\\obj\\",
+      "projectPath": "E:\\IParbudpora\\src\\IParbudpora.Domain\\IParbudpora.Domain.csproj",
+      "packagesPath": "C:\\Users\\rifqi\\.nuget\\packages\\",
+      "outputPath": "E:\\IParbudpora\\src\\IParbudpora.Domain\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\saifr\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        "C:\\Users\\rifqi\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net11.0"

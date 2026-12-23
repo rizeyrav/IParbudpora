@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "D:\\IParbudpora\\src\\IParbudpora.Api\\IParbudpora.Api.csproj": {}
+    "E:\\IParbudpora\\src\\IParbudpora.Api\\IParbudpora.Api.csproj": {}
   },
   "projects": {
-    "D:\\IParbudpora\\src\\IParbudpora.Api\\IParbudpora.Api.csproj": {
+    "E:\\IParbudpora\\src\\IParbudpora.Api\\IParbudpora.Api.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\IParbudpora\\src\\IParbudpora.Api\\IParbudpora.Api.csproj",
+        "projectUniqueName": "E:\\IParbudpora\\src\\IParbudpora.Api\\IParbudpora.Api.csproj",
         "projectName": "IParbudpora.Api",
-        "projectPath": "D:\\IParbudpora\\src\\IParbudpora.Api\\IParbudpora.Api.csproj",
-        "packagesPath": "C:\\Users\\saifr\\.nuget\\packages\\",
-        "outputPath": "D:\\IParbudpora\\src\\IParbudpora.Api\\obj\\",
+        "projectPath": "E:\\IParbudpora\\src\\IParbudpora.Api\\IParbudpora.Api.csproj",
+        "packagesPath": "C:\\Users\\rifqi\\.nuget\\packages\\",
+        "outputPath": "E:\\IParbudpora\\src\\IParbudpora.Api\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\saifr\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\rifqi\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net11.0"
@@ -27,11 +27,11 @@
             "framework": "net11.0",
             "targetAlias": "net11.0",
             "projectReferences": {
-              "D:\\IParbudpora\\src\\IParbudpora.Application\\IParbudpora.Application.csproj": {
-                "projectPath": "D:\\IParbudpora\\src\\IParbudpora.Application\\IParbudpora.Application.csproj"
+              "E:\\IParbudpora\\src\\IParbudpora.Application\\IParbudpora.Application.csproj": {
+                "projectPath": "E:\\IParbudpora\\src\\IParbudpora.Application\\IParbudpora.Application.csproj"
               },
-              "D:\\IParbudpora\\src\\IParbudpora.Infrastructure\\IParbudpora.Infrastructure.csproj": {
-                "projectPath": "D:\\IParbudpora\\src\\IParbudpora.Infrastructure\\IParbudpora.Infrastructure.csproj"
+              "E:\\IParbudpora\\src\\IParbudpora.Infrastructure\\IParbudpora.Infrastructure.csproj": {
+                "projectPath": "E:\\IParbudpora\\src\\IParbudpora.Infrastructure\\IParbudpora.Infrastructure.csproj"
               }
             }
           }
@@ -517,17 +517,17 @@
         }
       }
     },
-    "D:\\IParbudpora\\src\\IParbudpora.Application\\IParbudpora.Application.csproj": {
+    "E:\\IParbudpora\\src\\IParbudpora.Application\\IParbudpora.Application.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\IParbudpora\\src\\IParbudpora.Application\\IParbudpora.Application.csproj",
+        "projectUniqueName": "E:\\IParbudpora\\src\\IParbudpora.Application\\IParbudpora.Application.csproj",
         "projectName": "IParbudpora.Application",
-        "projectPath": "D:\\IParbudpora\\src\\IParbudpora.Application\\IParbudpora.Application.csproj",
-        "packagesPath": "C:\\Users\\saifr\\.nuget\\packages\\",
-        "outputPath": "D:\\IParbudpora\\src\\IParbudpora.Application\\obj\\",
+        "projectPath": "E:\\IParbudpora\\src\\IParbudpora.Application\\IParbudpora.Application.csproj",
+        "packagesPath": "C:\\Users\\rifqi\\.nuget\\packages\\",
+        "outputPath": "E:\\IParbudpora\\src\\IParbudpora.Application\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\saifr\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\rifqi\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net11.0"
@@ -540,8 +540,8 @@
             "framework": "net11.0",
             "targetAlias": "net11.0",
             "projectReferences": {
-              "D:\\IParbudpora\\src\\IParbudpora.Domain\\Iparbudpora.Domain.csproj": {
-                "projectPath": "D:\\IParbudpora\\src\\IParbudpora.Domain\\Iparbudpora.Domain.csproj"
+              "E:\\IParbudpora\\src\\IParbudpora.Domain\\IParbudpora.Domain.csproj": {
+                "projectPath": "E:\\IParbudpora\\src\\IParbudpora.Domain\\IParbudpora.Domain.csproj"
               }
             }
           }
@@ -892,17 +892,17 @@
         }
       }
     },
-    "D:\\IParbudpora\\src\\IParbudpora.Domain\\Iparbudpora.Domain.csproj": {
+    "E:\\IParbudpora\\src\\IParbudpora.Domain\\IParbudpora.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\IParbudpora\\src\\IParbudpora.Domain\\Iparbudpora.Domain.csproj",
-        "projectName": "Iparbudpora.Domain",
-        "projectPath": "D:\\IParbudpora\\src\\IParbudpora.Domain\\Iparbudpora.Domain.csproj",
-        "packagesPath": "C:\\Users\\saifr\\.nuget\\packages\\",
-        "outputPath": "D:\\IParbudpora\\src\\IParbudpora.Domain\\obj\\",
+        "projectUniqueName": "E:\\IParbudpora\\src\\IParbudpora.Domain\\IParbudpora.Domain.csproj",
+        "projectName": "IParbudpora.Domain",
+        "projectPath": "E:\\IParbudpora\\src\\IParbudpora.Domain\\IParbudpora.Domain.csproj",
+        "packagesPath": "C:\\Users\\rifqi\\.nuget\\packages\\",
+        "outputPath": "E:\\IParbudpora\\src\\IParbudpora.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\saifr\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\rifqi\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net11.0"
@@ -1263,17 +1263,17 @@
         }
       }
     },
-    "D:\\IParbudpora\\src\\IParbudpora.Infrastructure\\IParbudpora.Infrastructure.csproj": {
+    "E:\\IParbudpora\\src\\IParbudpora.Infrastructure\\IParbudpora.Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\IParbudpora\\src\\IParbudpora.Infrastructure\\IParbudpora.Infrastructure.csproj",
+        "projectUniqueName": "E:\\IParbudpora\\src\\IParbudpora.Infrastructure\\IParbudpora.Infrastructure.csproj",
         "projectName": "IParbudpora.Infrastructure",
-        "projectPath": "D:\\IParbudpora\\src\\IParbudpora.Infrastructure\\IParbudpora.Infrastructure.csproj",
-        "packagesPath": "C:\\Users\\saifr\\.nuget\\packages\\",
-        "outputPath": "D:\\IParbudpora\\src\\IParbudpora.Infrastructure\\obj\\",
+        "projectPath": "E:\\IParbudpora\\src\\IParbudpora.Infrastructure\\IParbudpora.Infrastructure.csproj",
+        "packagesPath": "C:\\Users\\rifqi\\.nuget\\packages\\",
+        "outputPath": "E:\\IParbudpora\\src\\IParbudpora.Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\saifr\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\rifqi\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net11.0"
@@ -1286,8 +1286,8 @@
             "framework": "net11.0",
             "targetAlias": "net11.0",
             "projectReferences": {
-              "D:\\IParbudpora\\src\\IParbudpora.Application\\IParbudpora.Application.csproj": {
-                "projectPath": "D:\\IParbudpora\\src\\IParbudpora.Application\\IParbudpora.Application.csproj"
+              "E:\\IParbudpora\\src\\IParbudpora.Application\\IParbudpora.Application.csproj": {
+                "projectPath": "E:\\IParbudpora\\src\\IParbudpora.Application\\IParbudpora.Application.csproj"
               }
             }
           }
@@ -1308,6 +1308,12 @@
         "net11.0": {
           "framework": "net11.0",
           "targetAlias": "net11.0",
+          "dependencies": {
+            "Npgsql": {
+              "target": "Package",
+              "version": "[11.0.0, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",

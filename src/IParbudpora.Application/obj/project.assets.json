@@ -2,44 +2,44 @@
   "version": 4,
   "targets": {
     "net11.0": {
-      "Iparbudpora.Domain/1.0.0": {
+      "IParbudpora.Domain/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v11.0",
         "compile": {
-          "bin/placeholder/Iparbudpora.Domain.dll": {}
+          "bin/placeholder/IParbudpora.Domain.dll": {}
         },
         "runtime": {
-          "bin/placeholder/Iparbudpora.Domain.dll": {}
+          "bin/placeholder/IParbudpora.Domain.dll": {}
         }
       }
     }
   },
   "libraries": {
-    "Iparbudpora.Domain/1.0.0": {
+    "IParbudpora.Domain/1.0.0": {
       "type": "project",
-      "path": "../IParbudpora.Domain/Iparbudpora.Domain.csproj",
-      "msbuildProject": "../IParbudpora.Domain/Iparbudpora.Domain.csproj"
+      "path": "../IParbudpora.Domain/IParbudpora.Domain.csproj",
+      "msbuildProject": "../IParbudpora.Domain/IParbudpora.Domain.csproj"
     }
   },
   "projectFileDependencyGroups": {
     "net11.0": [
-      "Iparbudpora.Domain >= 1.0.0"
+      "IParbudpora.Domain >= 1.0.0"
     ]
   },
   "packageFolders": {
-    "C:\\Users\\saifr\\.nuget\\packages\\": {}
+    "C:\\Users\\rifqi\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\IParbudpora\\src\\IParbudpora.Application\\IParbudpora.Application.csproj",
+      "projectUniqueName": "E:\\IParbudpora\\src\\IParbudpora.Application\\IParbudpora.Application.csproj",
       "projectName": "IParbudpora.Application",
-      "projectPath": "D:\\IParbudpora\\src\\IParbudpora.Application\\IParbudpora.Application.csproj",
-      "packagesPath": "C:\\Users\\saifr\\.nuget\\packages\\",
-      "outputPath": "D:\\IParbudpora\\src\\IParbudpora.Application\\obj\\",
+      "projectPath": "E:\\IParbudpora\\src\\IParbudpora.Application\\IParbudpora.Application.csproj",
+      "packagesPath": "C:\\Users\\rifqi\\.nuget\\packages\\",
+      "outputPath": "E:\\IParbudpora\\src\\IParbudpora.Application\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\saifr\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        "C:\\Users\\rifqi\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net11.0"
@@ -52,8 +52,8 @@
           "framework": "net11.0",
           "targetAlias": "net11.0",
           "projectReferences": {
-            "D:\\IParbudpora\\src\\IParbudpora.Domain\\Iparbudpora.Domain.csproj": {
-              "projectPath": "D:\\IParbudpora\\src\\IParbudpora.Domain\\Iparbudpora.Domain.csproj"
+            "E:\\IParbudpora\\src\\IParbudpora.Domain\\IParbudpora.Domain.csproj": {
+              "projectPath": "E:\\IParbudpora\\src\\IParbudpora.Domain\\IParbudpora.Domain.csproj"
             }
           }
         }

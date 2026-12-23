@@ -1,8 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "ckdjH8rqhPw=",
+  "dgSpecHash": "vr53ogmgUIs=",
   "success": true,
-  "projectFilePath": "D:\\IParbudpora\\src\\IParbudpora.Api\\IParbudpora.Api.csproj",
-  "expectedPackageFiles": [],
+  "projectFilePath": "E:\\IParbudpora\\src\\IParbudpora.Api\\IParbudpora.Api.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\rifqi\\.nuget\\packages\\npgsql\\11.0.0\\npgsql.11.0.0.nupkg.sha512"
+  ],
   "logs": []
 }

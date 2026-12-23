@@ -2,11 +2,24 @@
   "version": 4,
   "targets": {
     "net11.0": {
+      "Npgsql/11.0.0": {
+        "type": "package",
+        "compile": {
+          "lib/net10.0/Npgsql.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net10.0/Npgsql.dll": {
+            "related": ".xml"
+          }
+        }
+      },
       "IParbudpora.Application/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v11.0",
         "dependencies": {
-          "Iparbudpora.Domain": "1.0.0"
+          "IParbudpora.Domain": "1.0.0"
         },
         "compile": {
           "bin/placeholder/IParbudpora.Application.dll": {}
@@ -15,21 +28,22 @@
           "bin/placeholder/IParbudpora.Application.dll": {}
         }
       },
-      "Iparbudpora.Domain/1.0.0": {
+      "IParbudpora.Domain/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v11.0",
         "compile": {
-          "bin/placeholder/Iparbudpora.Domain.dll": {}
+          "bin/placeholder/IParbudpora.Domain.dll": {}
         },
         "runtime": {
-          "bin/placeholder/Iparbudpora.Domain.dll": {}
+          "bin/placeholder/IParbudpora.Domain.dll": {}
         }
       },
       "IParbudpora.Infrastructure/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v11.0",
         "dependencies": {
-          "IParbudpora.Application": "1.0.0"
+          "IParbudpora.Application": "1.0.0",
+          "Npgsql": "11.0.0"
         },
         "compile": {
           "bin/placeholder/IParbudpora.Infrastructure.dll": {}
@@ -41,15 +55,30 @@
     }
   },
   "libraries": {
+    "Npgsql/11.0.0": {
+      "sha512": "ozQ8GJcEAiW6XSKz2RUpdJDvM4l380BdHx/MRB7QJHL2cTH/0js7f/cisCaYMrZvVUj4/HIW80UjXxI+ikQQzQ==",
+      "type": "package",
+      "path": "npgsql/11.0.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "README.md",
+        "lib/net10.0/Npgsql.dll",
+        "lib/net10.0/Npgsql.xml",
+        "npgsql.11.0.0.nupkg.sha512",
+        "npgsql.nuspec",
+        "postgresql.png"
+      ]
+    },
     "IParbudpora.Application/1.0.0": {
       "type": "project",
       "path": "../IParbudpora.Application/IParbudpora.Application.csproj",
       "msbuildProject": "../IParbudpora.Application/IParbudpora.Application.csproj"
     },
-    "Iparbudpora.Domain/1.0.0": {
+    "IParbudpora.Domain/1.0.0": {
       "type": "project",
-      "path": "../IParbudpora.Domain/Iparbudpora.Domain.csproj",
-      "msbuildProject": "../IParbudpora.Domain/Iparbudpora.Domain.csproj"
+      "path": "../IParbudpora.Domain/IParbudpora.Domain.csproj",
+      "msbuildProject": "../IParbudpora.Domain/IParbudpora.Domain.csproj"
     },
     "IParbudpora.Infrastructure/1.0.0": {
       "type": "project",
@@ -64,19 +93,19 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\saifr\\.nuget\\packages\\": {}
+    "C:\\Users\\rifqi\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\IParbudpora\\src\\IParbudpora.Api\\IParbudpora.Api.csproj",
+      "projectUniqueName": "E:\\IParbudpora\\src\\IParbudpora.Api\\IParbudpora.Api.csproj",
       "projectName": "IParbudpora.Api",
-      "projectPath": "D:\\IParbudpora\\src\\IParbudpora.Api\\IParbudpora.Api.csproj",
-      "packagesPath": "C:\\Users\\saifr\\.nuget\\packages\\",
-      "outputPath": "D:\\IParbudpora\\src\\IParbudpora.Api\\obj\\",
+      "projectPath": "E:\\IParbudpora\\src\\IParbudpora.Api\\IParbudpora.Api.csproj",
+      "packagesPath": "C:\\Users\\rifqi\\.nuget\\packages\\",
+      "outputPath": "E:\\IParbudpora\\src\\IParbudpora.Api\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\saifr\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        "C:\\Users\\rifqi\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net11.0"
@@ -89,11 +118,11 @@
           "framework": "net11.0",
           "targetAlias": "net11.0",
           "projectReferences": {
-            "D:\\IParbudpora\\src\\IParbudpora.Application\\IParbudpora.Application.csproj": {
-              "projectPath": "D:\\IParbudpora\\src\\IParbudpora.Application\\IParbudpora.Application.csproj"
+            "E:\\IParbudpora\\src\\IParbudpora.Application\\IParbudpora.Application.csproj": {
+              "projectPath": "E:\\IParbudpora\\src\\IParbudpora.Application\\IParbudpora.Application.csproj"
             },
-            "D:\\IParbudpora\\src\\IParbudpora.Infrastructure\\IParbudpora.Infrastructure.csproj": {
-              "projectPath": "D:\\IParbudpora\\src\\IParbudpora.Infrastructure\\IParbudpora.Infrastructure.csproj"
+            "E:\\IParbudpora\\src\\IParbudpora.Infrastructure\\IParbudpora.Infrastructure.csproj": {
+              "projectPath": "E:\\IParbudpora\\src\\IParbudpora.Infrastructure\\IParbudpora.Infrastructure.csproj"
             }
           }
         }

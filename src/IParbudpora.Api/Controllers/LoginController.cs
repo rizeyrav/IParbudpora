@@ -2,6 +2,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 using IParbudpora.Api.Configuration;
 using IParbudpora.Api.Contracts.Responses;
+using IParbudpora.Api.Contracts;
+
 
 namespace IParbudpora.Api.Controllers;
 
@@ -9,6 +11,7 @@ namespace IParbudpora.Api.Controllers;
 [Route("api/Login")]
 public class LoginController : ControllerBase
 {
+    // Koneksi ke database
     private readonly ApplicationOptions _options;
 
     public LoginController(IOptions<ApplicationOptions> options)

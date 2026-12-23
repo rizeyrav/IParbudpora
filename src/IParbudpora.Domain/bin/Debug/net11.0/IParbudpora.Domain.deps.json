@@ -6,15 +6,15 @@
   "compilationOptions": {},
   "targets": {
     ".NETCoreApp,Version=v11.0": {
-      "Iparbudpora.Domain/1.0.0": {
+      "IParbudpora.Domain/1.0.0": {
         "runtime": {
-          "Iparbudpora.Domain.dll": {}
+          "IParbudpora.Domain.dll": {}
         }
       }
     }
   },
   "libraries": {
-    "Iparbudpora.Domain/1.0.0": {
+    "IParbudpora.Domain/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

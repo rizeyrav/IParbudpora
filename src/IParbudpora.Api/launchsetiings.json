@@ -1,0 +1,12 @@
+{
+    "Profiles":{
+        "IParbudpora.Api":{
+            "commandName":"Project",
+            "launchBrowser":true,
+            "applicationUrl":"http://localhost:5000",
+            "environtmentVariables": {
+                "ASPNETCORE_ENVIRONMENT": "Development"
+            }
+        }
+    }
+}
