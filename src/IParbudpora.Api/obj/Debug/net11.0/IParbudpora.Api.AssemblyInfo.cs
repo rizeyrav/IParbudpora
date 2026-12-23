@@ -10,11 +10,11 @@
 using System;
 using System.Reflection;
 
-[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("8e6f10ce-fa55-4561-9f4a-3aeb4bba6739")]
+[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("a0928078-3289-4a63-a23c-f61d0c80eb36")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("IParbudpora.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+33fd7f25f82919790502dffa96238e68fa33b1a2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2fc89f74a676480d8001169ab7b574eecd457e20")]
 [assembly: System.Reflection.AssemblyProductAttribute("IParbudpora.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("IParbudpora.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

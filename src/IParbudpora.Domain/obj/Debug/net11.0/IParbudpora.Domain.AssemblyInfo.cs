@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("IParbudpora.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+33fd7f25f82919790502dffa96238e68fa33b1a2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2fc89f74a676480d8001169ab7b574eecd457e20")]
 [assembly: System.Reflection.AssemblyProductAttribute("IParbudpora.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("IParbudpora.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
