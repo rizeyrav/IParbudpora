@@ -100,19 +100,28 @@ public sealed class UserRepository : IUserRepository
             await insertUser.ExecuteScalarAsync(cancellationToken),
             CultureInfo.InvariantCulture);
 
-        foreach (var skemaId in user.Skema.Select(item => item.SkemaId).Distinct())
+        var skemaIds = user.Skema
+            .Select(item => item.SkemaId)
+            .Distinct()
+            .ToArray();
+
+        if (skemaIds.Length > 0)
         {
             await using var insertSkema = connection.CreateCommand();
             insertSkema.Transaction = transaction;
             insertSkema.CommandText = """
                 INSERT INTO auth.user_skema (user_id, skema_id)
-                VALUES (@user_id, @skema_id)
+                SELECT @user_id, skema_id
+                FROM unnest(@skema_ids) AS skema_id
                 ON CONFLICT (user_id, skema_id) DO NOTHING;
                 """;
             insertSkema.Parameters.Add(
                 new NpgsqlParameter("user_id", NpgsqlDbType.Integer) { Value = generatedUserId });
             insertSkema.Parameters.Add(
-                new NpgsqlParameter("skema_id", NpgsqlDbType.Integer) { Value = skemaId });
+                new NpgsqlParameter("skema_ids", NpgsqlDbType.Array | NpgsqlDbType.Integer)
+                {
+                    Value = skemaIds
+                });
 
             await insertSkema.ExecuteNonQueryAsync(cancellationToken);
         }
