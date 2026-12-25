@@ -21,6 +21,7 @@ Migration akan:
 - Menghapus default sequence dari `user_id`, karena nilainya harus berasal dari `auth.user.id`.
 - Mengubah primary key menjadi `(user_id, skema_id)`.
 - Menghapus sequence lama yang tidak lagi digunakan.
+- Membuat index pada `auth.user(pegawai_id)` untuk mempercepat join saat login.
 
 Migration ini tidak mengubah tabel `kepegawaian.pegawai`. Pastikan kolom `id` bertipe UUID, `nip` bertipe varchar(18), dan index unik NIP tersedia seperti pada DDL anda.
 
