@@ -92,4 +92,59 @@ ALTER TABLE kepegawaian.pegawai
 CREATE UNIQUE INDEX IF NOT EXISTS ux_pegawai_nip
     ON kepegawaian.pegawai (nip);
 
+-- Pastikan relasi akun menunjuk ke UUID pegawai yang valid.
+DO $
+DECLARE
+    pegawai_id_type TEXT;
+    has_pegawai_fk BOOLEAN;
+BEGIN
+    IF to_regclass('auth."user"') IS NULL THEN
+        RAISE EXCEPTION
+            'Migrasi memerlukan tabel auth."user" dengan kolom pegawai_id bertipe UUID.';
+    END IF;
+
+    SELECT data_type
+      INTO pegawai_id_type
+      FROM information_schema.columns
+     WHERE table_schema = 'auth'
+       AND table_name = 'user'
+       AND column_name = 'pegawai_id';
+
+    IF pegawai_id_type IS DISTINCT FROM 'uuid' THEN
+        RAISE EXCEPTION
+            'Migrasi dibatalkan: auth."user".pegawai_id harus bertipe UUID (saat ini: %).',
+            COALESCE(pegawai_id_type, 'kolom tidak ditemukan');
+    END IF;
+
+    IF EXISTS (
+        SELECT 1
+          FROM auth."user" u
+          LEFT JOIN kepegawaian.pegawai p ON p.id = u.pegawai_id
+         WHERE u.pegawai_id IS NOT NULL
+           AND p.id IS NULL
+    ) THEN
+        RAISE EXCEPTION
+            'Migrasi dibatalkan: terdapat auth.user.pegawai_id yang tidak memiliki pasangan kepegawaian.pegawai.id.';
+    END IF;
+
+    SELECT EXISTS (
+        SELECT 1
+          FROM pg_constraint c
+         WHERE c.conrelid = 'auth."user"'::regclass
+           AND c.confrelid = 'kepegawaian.pegawai'::regclass
+           AND c.contype = 'f'
+    )
+    INTO has_pegawai_fk;
+
+    IF NOT has_pegawai_fk THEN
+        ALTER TABLE auth."user"
+            ADD CONSTRAINT fk_user_pegawai
+            FOREIGN KEY (pegawai_id)
+            REFERENCES kepegawaian.pegawai (id)
+            ON UPDATE RESTRICT
+            ON DELETE RESTRICT;
+    END IF;
+END
+$;
+
 COMMIT;
