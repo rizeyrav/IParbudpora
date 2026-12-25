@@ -112,7 +112,7 @@ public sealed class UserRepository : IUserRepository
             insertSkema.CommandText = """
                 INSERT INTO auth.user_skema (user_id, skema_id)
                 SELECT @user_id, skema_id
-                FROM unnest(@skema_ids) AS skema_id
+                FROM unnest(@skema_ids) AS skema(skema_id)
                 ON CONFLICT (user_id, skema_id) DO NOTHING;
                 """;
             insertSkema.Parameters.Add(
