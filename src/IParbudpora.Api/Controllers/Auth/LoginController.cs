@@ -2,22 +2,30 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 using IParbudpora.Api.Configuration;
 using IParbudpora.Api.Contracts.Responses;
+using IParbudpora.Application.Common.Abstractions;
 using IParbudpora.Api.Contracts;
 
 
 namespace IParbudpora.Api.Controllers;
 
 [ApiController]
-[Route("api/Login")]
+[Route("api/auth/login")]
 public class LoginController : ControllerBase
 {
     // Koneksi ke database
     private readonly ApplicationOptions _options;
+    private readonly IDbConnectionFactory _connectionFactory;
 
     public LoginController(IOptions<ApplicationOptions> options)
     {
         _options = options.Value;
     }
+    [HttpPost]
+    public IActionResult Login(IDbConnectionFactory connectionFactory)
+    {
+        _connectionFactory = connectionFactory;
+    }
+
     [HttpGet]
 
     public IActionResult Get()
