@@ -1,47 +1,48 @@
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Options;
-using IParbudpora.Api.Configuration;
+using IParbudpora.Api.Contracts.Requests;
 using IParbudpora.Api.Contracts.Responses;
-using IParbudpora.Application.Common.Abstractions;
-using IParbudpora.Api.Contracts;
-
+using Microsoft.AspNetCore.Mvc;
+using IParbudpora.Application.Auth;
 
 namespace IParbudpora.Api.Controllers;
 
 [ApiController]
 [Route("api/auth/login")]
-public class LoginController : ControllerBase
+public sealed class LoginController : ControllerBase
 {
-    // Koneksi ke database
-    private readonly ApplicationOptions _options;
-    private readonly IDbConnectionFactory _connectionFactory;
-
-    public LoginController(IOptions<ApplicationOptions> options)
+    private readonly LoginHandler _loginHandler;
+    public LoginController(LoginHandler loginHandler)
     {
-        _options = options.Value;
+        _loginHandler = loginHandler;
     }
     [HttpPost]
-    public IActionResult Login(IDbConnectionFactory connectionFactory)
+    [ProducesResponseType(typeof(ApiResponse<LoginResponse>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status401Unauthorized)]
+    public async Task<IActionResult> Login([FromBody] LoginRequest request, CancellationToken cancellationToken)
     {
-        _connectionFactory = connectionFactory;
-    }
-
-    [HttpGet]
-
-    public IActionResult Get()
-    {
-        var data = new
+        try
         {
-            Status = "Success",
-            Application = _options.Name,
-            Version = _options.Version
-        };
+            var result = await _loginHandler.HandleAsync(new LoginCommand(request.Nip,request.Password),cancellationToken);
+            var response = new LoginResponse(
+                result.UserId,
+                result.PegawaiId,
+                result.AccessToken,
+                result.ExpiresAtUtc,
+                result.SkemaIds
+            );
 
-        var response = ApiResponse<object>.Ok(
-            data: data,
-            message: "Login berhasil.",
-            traceId: HttpContext.TraceIdentifier);
-
-        return Ok(response);
+            return Ok(ApiResponse<LoginResponse>.Ok(
+                response, "Berhasil Login",
+                HttpContext.TraceIdentifier
+            ));
+        }
+        catch(InvalidCredentialsException)
+        {
+            return Unauthorized(ApiErrorResponse.Create(
+                StatusCodes.Status401Unauthorized,
+                "Nip atau Password tidak valid",
+                HttpContext.TraceIdentifier
+            ));
+        }
     }
 }
