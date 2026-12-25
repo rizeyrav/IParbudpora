@@ -11,11 +11,11 @@ public sealed class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logge
         HttpContext context, Exception exception, CancellationToken cancellationToken)
         {
             var (status, message) = exception is DomainException ? (400,exception.Message) : (500,"Terjadi Kesalahaan Pada Server");
-            if(statust == 500) logger.LogError(exception,"Undhandled. TraceId: {traceId}",context.TraceIdentifier);
+            if(status == 500) logger.LogError(exception,"Unhandled. TraceId: {traceId}",context.TraceIdentifier);
 
             context.Response.StatusCode = status;
             await context.Response.WriteAsJsonAsync(
-                ApiErrorResponse.Create(status,message,context.TraceIdentifier),cacellationToken);
+                ApiErrorResponse.Create(status,message,context.TraceIdentifier),cancellationToken);
             return true;
         }
 }

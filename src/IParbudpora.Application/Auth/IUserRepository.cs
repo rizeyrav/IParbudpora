@@ -1,5 +1,5 @@
 using IParbudpora.Domain.Kepegawaian;
-namespace IParbudpora.Domain.Auth;
+namespace IParbudpora.Application.Auth;
 
 public interface IUserRepository
 {
