@@ -17,9 +17,7 @@ public sealed class JwtAccessTokenProvider : IAccessTokenProvider
         _options = options.Value;
     }
 
-    public Task<AccessToken> CreateAsync(
-        User user,
-        CancellationToken cancellationToken = default)
+    public Task<AccessToken> CreateAsync(User user, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(user);
         cancellationToken.ThrowIfCancellationRequested();
@@ -30,18 +28,15 @@ public sealed class JwtAccessTokenProvider : IAccessTokenProvider
         var claims = new List<Claim>
         {
             new(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
-            new("pegawai_id", user.PegawaiId.ToString())
+            new("pegawai_id", user.PegawaiId.ToString()),
+            new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString("N"))
         };
 
         claims.AddRange(user.Skema.Select(
             skema => new Claim("skema_id", skema.SkemaId.ToString())));
 
-        var signingKey = new SymmetricSecurityKey(
-            Encoding.UTF8.GetBytes(_options.SecretKey));
-
-        var credentials = new SigningCredentials(
-            signingKey,
-            SecurityAlgorithms.HmacSha256);
+        var signingKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_options.SigningKey));
+        var credentials = new SigningCredentials(signingKey, SecurityAlgorithms.HmacSha256);
 
         var token = new JwtSecurityToken(
             issuer: _options.Issuer,
@@ -51,8 +46,7 @@ public sealed class JwtAccessTokenProvider : IAccessTokenProvider
             expires: expiresAt,
             signingCredentials: credentials);
 
-        var encodedToken = new JwtSecurityTokenHandler().WriteToken(token);
-
-        return Task.FromResult(new AccessToken(encodedToken, expiresAt));
+        return Task.FromResult(new AccessToken(
+            new JwtSecurityTokenHandler().WriteToken(token), expiresAt));
     }
 }
