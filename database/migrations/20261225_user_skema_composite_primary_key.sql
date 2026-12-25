@@ -56,4 +56,8 @@ ALTER TABLE auth.user_skema
 
 DROP SEQUENCE IF EXISTS auth.user_skema_id_seq;
 
+-- Mempercepat join user berdasarkan pegawai saat login menggunakan NIP.
+CREATE INDEX IF NOT EXISTS ix_user_pegawai_id
+    ON auth."user" (pegawai_id);
+
 COMMIT;
