@@ -10,16 +10,10 @@ namespace IParbudpora.Infrastructure.Auth;
 public sealed class PostgresUserRepository : IUserRepository
 {
     private const string FindByNipSql = """
-        SELECT
-            u.id,
-            u.pegawai_id,
-            u.password_hash,
-            us.skema_id
+        SELECT u.id, u.pegawai_id, u.password_hash, us.skema_id
         FROM auth."user" AS u
-        INNER JOIN kepegawaian.pegawai AS p
-            ON p.id = u.pegawai_id
-        LEFT JOIN auth.user_skema AS us
-            ON us.user_id = u.id
+        INNER JOIN kepegawaian.pegawai AS p ON p.id = u.pegawai_id
+        LEFT JOIN auth.user_skema AS us ON us.user_id = u.id
         WHERE p.nip = @nip
         ORDER BY us.skema_id;
         """;
@@ -31,50 +25,35 @@ public sealed class PostgresUserRepository : IUserRepository
         _connectionFactory = connectionFactory;
     }
 
-    public async Task<User?> GetByNipAsync(
-        Nip nip,
-        CancellationToken cancellationToken = default)
+    public async Task<User?> GetByNipAsync(Nip nip, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(nip);
 
-        await using var connection =
-            await _connectionFactory.CreateConnectionAsync(cancellationToken);
+        await using var connection = await _connectionFactory.CreateConnectionAsync(cancellationToken);
+        await using var command = connection.CreateCommand();
+        command.CommandText = FindByNipSql;
+        command.Parameters.Add(new NpgsqlParameter("nip", NpgsqlDbType.Varchar) { Value = nip.Value });
 
-        await using var command = new NpgsqlCommand(FindByNipSql, (NpgsqlConnection)connection);
-        command.Parameters.Add("nip", NpgsqlDbType.Varchar, 18).Value = nip.Value;
-
-        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
-
+        var skemaIds = new List<int>();
         int? userId = null;
         Guid pegawaiId = Guid.Empty;
-        string passwordHash = string.Empty;
-        var skemaIds = new List<int>();
+        string? passwordHash = null;
 
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
         while (await reader.ReadAsync(cancellationToken))
         {
-            if (userId is null)
-            {
-                userId = reader.GetInt32(reader.GetOrdinal("id"));
-                pegawaiId = reader.GetGuid(reader.GetOrdinal("pegawai_id"));
+            userId ??= reader.GetInt32(0);
+            pegawaiId = reader.GetGuid(1);
 
-                var passwordHashOrdinal = reader.GetOrdinal("password_hash");
-                passwordHash = reader.IsDBNull(passwordHashOrdinal)
-                    ? string.Empty
-                    : reader.GetString(passwordHashOrdinal);
-            }
+            if (passwordHash is null && !reader.IsDBNull(2))
+                passwordHash = reader.GetString(2);
 
-            var skemaIdOrdinal = reader.GetOrdinal("skema_id");
-            if (!reader.IsDBNull(skemaIdOrdinal))
-            {
-                var skemaId = reader.GetInt32(skemaIdOrdinal);
-                if (!skemaIds.Contains(skemaId))
-                    skemaIds.Add(skemaId);
-            }
+            if (!reader.IsDBNull(3))
+                skemaIds.Add(reader.GetInt32(3));
         }
 
-        if (userId is null)
-            return null;
-
-        return User.Reconstitute(userId.Value, pegawaiId, passwordHash, skemaIds);
+        return userId is null
+            ? null
+            : User.Reconstitute(userId.Value, pegawaiId, passwordHash, skemaIds);
     }
 }
