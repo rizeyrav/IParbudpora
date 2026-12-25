@@ -21,13 +21,19 @@ public sealed class JwtAccessTokenProvider : IAccessTokenProvider
     {
         var section = configuration.GetSection("Authentication:Jwt");
 
-        _issuer = section["Issuer"]
+        _issuer = section["Issuer"]?.Trim()
             ?? throw new InvalidOperationException("Authentication:Jwt:Issuer belum dikonfigurasi.");
-        _audience = section["Audience"]
+        _audience = section["Audience"]?.Trim()
             ?? throw new InvalidOperationException("Authentication:Jwt:Audience belum dikonfigurasi.");
 
         var signingKey = section["SigningKey"]
             ?? throw new InvalidOperationException("Authentication:Jwt:SigningKey belum dikonfigurasi.");
+
+        if (string.IsNullOrWhiteSpace(_issuer) || string.IsNullOrWhiteSpace(_audience))
+            throw new InvalidOperationException("JWT issuer dan audience tidak boleh kosong.");
+
+        if (string.IsNullOrWhiteSpace(signingKey))
+            throw new InvalidOperationException("JWT signing key tidak boleh kosong.");
 
         _signingKey = Encoding.UTF8.GetBytes(signingKey);
         if (_signingKey.Length < 32)
