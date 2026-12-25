@@ -12,9 +12,21 @@ Implementasi login menggunakan struktur berikut:
 
 Repository mengambil user berdasarkan NIP melalui join dengan tabel pegawai, lalu memuat semua `skema_id`.
 
+## Migrasi kepegawaian.pegawai
+
+Tabel pegawai menggunakan `id UUID PRIMARY KEY DEFAULT gen_random_uuid()` dan `nip VARCHAR(18) NOT NULL` dengan unique index. Migration ini membuat tabel pada database baru. Jika tabel sudah ada, migration memvalidasi tipe UUID, primary key `id`, NIP tidak NULL, dan tidak ada NIP duplikat. Migration sengaja gagal jika skema lama memakai ID selain UUID. Migrasikan ID lama beserta seluruh foreign key secara terencana sebelum menjalankannya.
+
+Backup database terlebih dahulu. Jalankan migration:
+
+```bash
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/migrations/20261225_kepegawaian_pegawai_uuid_nip_unique.sql
+```
+
 ## Migrasi user_skema
 
-Backup database terlebih dahulu. Jalankan migration berikut pada database yang benar:
+Tabel `auth.user_skema` memakai primary key gabungan `(user_id, skema_id)`. Pola ini memungkinkan satu user memiliki banyak `skema_id` tanpa batas jumlah tetap. Repository memuat seluruh baris relasi tersebut dan API/JWT mengirimkannya sebagai array.
+
+Setelah migration pegawai, jalankan migration berikut:
 
 ```bash
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/migrations/20261225_user_skema_composite_primary_key.sql
