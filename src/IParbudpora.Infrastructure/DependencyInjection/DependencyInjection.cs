@@ -25,9 +25,8 @@ public static class DependencyInjection
 
         services.AddSingleton(dataSource);
         services.AddSingleton<IDbConnectionFactory, DbConnectionFactory>();
-
         services.AddScoped<IUserRepository, PostgresUserRepository>();
-        services.AddSingleton<IPasswordVerifier, IdentityPasswordVerifier>();
+        services.AddSingleton<IPasswordVerifier, Pbkdf2PasswordVerifier>();
         services.AddScoped<IAccessTokenProvider, JwtAccessTokenProvider>();
 
         services.AddOptions<JwtOptions>()
@@ -35,10 +34,10 @@ public static class DependencyInjection
             .Validate(options =>
                 !string.IsNullOrWhiteSpace(options.Issuer) &&
                 !string.IsNullOrWhiteSpace(options.Audience) &&
-                !string.IsNullOrWhiteSpace(options.SecretKey) &&
-                Encoding.UTF8.GetByteCount(options.SecretKey) >= 32 &&
-                options.AccessTokenMinutes is > 0 and <= 1440,
-                "Konfigurasi JWT tidak valid. SecretKey minimal 32 byte dan masa berlaku token 1-1440 menit.")
+                !string.IsNullOrWhiteSpace(options.SigningKey) &&
+                Encoding.UTF8.GetByteCount(options.SigningKey) >= 32 &&
+                options.AccessTokenMinutes is >= 5 and <= 120,
+                "Konfigurasi JWT tidak valid. SigningKey minimal 32 byte dan masa berlaku token 5-120 menit.")
             .ValidateOnStart();
 
         return services;
