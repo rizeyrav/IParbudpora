@@ -1,51 +1,21 @@
 using System.Text.Json;
 using IParbudpora.Api.Contracts.Responses;
+using IParbudpora.Domain.Common.Exceptions;
+using Microsoft.AspNetCore.Diagnostics;
 
 namespace IParbudpora.Api.Middleware;
 
-public sealed class GlobalExceptionMiddleware{
-    private readonly RequestDelegate _next;
-    private readonly ILogger<GlobalExceptionMiddleware> _logger;
-    public GlobalExceptionMiddleware(
-        RequestDelegate next,
-        ILogger<GlobalExceptionMiddleware> logger)
-    {
-        _next = next;
-        _logger = logger;
-    }
-
-    public async Task InvokeAsync(HttpContext context)
-    {
-        try
+public sealed class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger) : IExceptionHandler
+{
+    public async ValueTask<bool> TryHandleAsync(
+        HttpContext context, Exception exception, CancellationToken cancellationToken)
         {
-            await _next(context);
-        }
-        catch (Exception exception)
-        {
-            if (context.Response.HasStarted)
-            {
-                throw;
-            }
+            var (status, message) = exception is DomainException ? (400,exception.Message) : (500,"Terjadi Kesalahaan Pada Server");
+            if(statust == 500) logger.LogError(exception,"Undhandled. TraceId: {traceId}",context.TraceIdentifier);
 
-            _logger.LogError(
-                exception,
-                "Unhandled exception occurred. TraceId: {TraceId}",
-                context.TraceIdentifier);
-
-            context.Response.Clear();
-            context.Response.StatusCode =
-                StatusCodes.Status500InternalServerError;
-
-            context.Response.ContentType = "application/json";
-
-            var response = ApiErrorResponse.Create(
-                statusCode: context.Response.StatusCode,
-                message: "Terjadi kesalahan pada server.",
-                traceId: context.TraceIdentifier);
-
+            context.Response.StatusCode = status;
             await context.Response.WriteAsJsonAsync(
-                response,
-                cancellationToken: context.RequestAborted);
+                ApiErrorResponse.Create(status,message,context.TraceIdentifier),cacellationToken);
+            return true;
         }
-    }
 }

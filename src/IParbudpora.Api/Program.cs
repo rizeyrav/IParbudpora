@@ -1,5 +1,6 @@
 using IParbudpora.Api.Extensions;
 using IParbudpora.Infrastructure.DependencyInjection;
+using IParbudpora.Api.Middleware;
 var builder = WebApplication.CreateBuilder(args);
 
 Console.WriteLine($"Environment: {builder.Environment.EnvironmentName}");
@@ -15,12 +16,17 @@ builder.Services.AddApplicationConfiguration(builder.Configuration);
 
 builder.Services.AddEndpointsApiExplorer();
 
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
+
 var app = builder.Build();
 
 if(app.Environment.IsDevelopment())
 {
     app.UseDeveloperExceptionPage();
 }
+
+app.UseExceptionHandler();
 
 app.UseHttpsRedirection();
 
