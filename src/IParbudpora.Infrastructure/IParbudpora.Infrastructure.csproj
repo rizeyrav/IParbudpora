@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
-    <ProjectReference Include="..\\IParbudpora.Application\\IParbudpora.Application.csproj" />
+    <ProjectReference Include="../IParbudpora.Application/IParbudpora.Application.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Npgsql" Version="11.0.0" />
