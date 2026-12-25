@@ -133,6 +133,20 @@ BEGIN
          WHERE c.conrelid = 'auth."user"'::regclass
            AND c.confrelid = 'kepegawaian.pegawai'::regclass
            AND c.contype = 'f'
+           AND c.conkey = ARRAY[
+               (SELECT a.attnum
+                  FROM pg_attribute a
+                 WHERE a.attrelid = c.conrelid
+                   AND a.attname = 'pegawai_id'
+                   AND NOT a.attisdropped)
+           ]::smallint[]
+           AND c.confkey = ARRAY[
+               (SELECT a.attnum
+                  FROM pg_attribute a
+                 WHERE a.attrelid = c.confrelid
+                   AND a.attname = 'id'
+                   AND NOT a.attisdropped)
+           ]::smallint[]
     )
     INTO has_pegawai_fk;
 
