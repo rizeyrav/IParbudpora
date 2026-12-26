@@ -1,8 +1,12 @@
-﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <ItemGroup>
-    <ProjectReference Include="..\IParbudpora.Application\IParbudpora.Application.csproj" />
-    <ProjectReference Include="..\IParbudpora.Infrastructure\IParbudpora.Infrastructure.csproj" />
+    <ProjectReference Include="..\\IParbudpora.Application\\IParbudpora.Application.csproj" />
+    <ProjectReference Include="..\\IParbudpora.Infrastructure\\IParbudpora.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.0" />
   </ItemGroup>
 
   <PropertyGroup>
