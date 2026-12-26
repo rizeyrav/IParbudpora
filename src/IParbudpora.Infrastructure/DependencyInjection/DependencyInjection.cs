@@ -1,4 +1,7 @@
+using System.Text;
+using IParbudpora.Application.Auth;
 using IParbudpora.Application.Common.Abstractions;
+using IParbudpora.Infrastructure.Auth;
 using IParbudpora.Infrastructure.Persistence.Connections;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -8,26 +11,34 @@ namespace IParbudpora.Infrastructure.DependencyInjection;
 
 public static class DependencyInjection
 {
-    public static IServiceCollection AddInfrastructure(
-        this IServiceCollection services,
-        IConfiguration configuration
-    )
+    public static IServiceCollection AddInfrastructure(this IServiceCollection services,
+    IConfiguration configuration)
     {
         var connectionString = configuration.GetConnectionString("DefaultConnection");
 
         if(string.IsNullOrWhiteSpace(connectionString))
         {
-            throw new InvalidOperationException("Koneksi Database Belum Dikonfigurasi");
+            throw new InvalidOperationException("DefaultConnection Belum Dikonfigurasi");
         }
 
-        var dataSourceBuilder = new NpgsqlDataSourceBuilder(connectionString);
-
-        var dataSource = dataSourceBuilder.Build();
+        var dataSource = NpgsqlDataSource.Create(connectionString);
 
         services.AddSingleton(dataSource);
 
-        services.AddSingleton<IDbConnectionFactory,DbConnectionFactory>();
+        services.AddSingleton<IDbConnectionFactory, DbConnectionFactory>();
+        services.AddSingleton<IUserRepository, PostgresUserRepository>();
+        services.AddSingleton<IPasswordVerifier, Pbkdf2PasswordVerifier>();
+        services.AddSingleton<IAccessTokenProvider, JwtAccessTokenProvider>();
 
+        services.AddOptions<JwtOptions>()
+            .Bind(configuration.GetSection(JwtOptions.SectionName))
+            .Validate(options => !string.IsNullOrWhiteSpace(options.Issuer) &&
+                !string.IsNullOrWhiteSpace(options.Audience) &&
+                !string.IsNullOrWhiteSpace(options.SigningKey) &&
+                Encoding.UTF8.GetByteCount(options.SigningKey) >= 32 &&
+                options.AccessTokenMinutes is >= 5 and <= 120,
+                "Konfigurasi JWT tidak valid. SigningKey minimal 32 byte dan masa berlaku token 5-120 menit.")
+            .ValidateOnStart();
         return services;
     }
 }

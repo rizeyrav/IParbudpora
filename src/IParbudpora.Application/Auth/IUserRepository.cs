@@ -3,9 +3,8 @@ using IParbudpora.Domain.Auth;
 
 namespace IParbudpora.Application.Auth;
 
-//  Kontrak akses data pengguna untuk proses autentikasi.
+// Kontrak baca user untuk autentikasi. Pembuatan user menjadi use case terpisah.
 public interface IUserRepository
 {
     Task<User?> GetByNipAsync(Nip nip, CancellationToken cancellationToken=default);
-    Task AddAsync(User user, CancellationToken cancellationToken = default);
 }

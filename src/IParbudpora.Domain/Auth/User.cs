@@ -23,6 +23,30 @@ public sealed class User : AggregateRoot<int>
         return user;
     }
 
+    // Membentuk kembali aggregate dari data persistence tanpa melewati alur pembuatan baru.
+    public static User Reconstitute(int id, Guid pegawaiId, string? passwordHash, IEnumerable<int> skemaIds)
+    {
+        if(id<=0)
+            throw new DomainException("User Id Tidak Valid.");
+        
+        if(pegawaiId == Guid.Empty)
+            throw new DomainException("Pegawai Id Tidak Valid");
+
+        ArgumentNullException.ThrowIfNull(skemaIds);
+
+        var user = new User
+        {
+            Id = id,
+            PegawaiId = pegawaiId,
+            PasswordHash = passwordHash ?? string.Empty
+        };
+
+        foreach (var skemaId in skemaIds.Distinct())
+            user.GrantSkema(skemaId);
+
+        return user;
+    }
+
     public void ChangePassword(string passwordHash)
     {
         if(string.IsNullOrWhiteSpace(passwordHash))
@@ -33,6 +57,8 @@ public sealed class User : AggregateRoot<int>
 
     public void GrantSkema(int skemaId)
     {
+        if(skemaId <= 0 )
+            throw new DomainException("Skema Id Tidak Valid");
         if(_skema.All(x => x.SkemaId != skemaId))
         _skema.Add(new UserSkema(Id, skemaId));
     }
