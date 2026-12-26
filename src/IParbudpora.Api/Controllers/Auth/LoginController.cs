@@ -74,7 +74,7 @@ public sealed class LoginController : ControllerBase
     private IActionResult TooManyRequests(TimeSpan retryAfter)
     {
         var seconds = Math.Max(1, (int)Math.Ceiling(retryAfter.TotalSeconds));
-        Response.Headers.RetryAfter = seconds.ToString(
+        Response.Headers["Retry-After"] = seconds.ToString(
             System.Globalization.CultureInfo.InvariantCulture);
 
         return StatusCode(
