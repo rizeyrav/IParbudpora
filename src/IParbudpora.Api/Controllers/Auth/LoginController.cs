@@ -12,6 +12,7 @@ namespace IParbudpora.Api.Controllers;
 [ApiController]
 [Route("api/auth/login")]
 [AllowAnonymous]
+[EnableRateLimiting("login")]
 public sealed class LoginController : ControllerBase
 {
     private readonly LoginHandler _loginHandler;

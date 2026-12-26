@@ -56,10 +56,13 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
 builder.Services.AddAuthorization(options=>
 {
-    options.DefaultPolicy = new AuthorizationPolicyBuilder(
+    var authenticatedPolicy = new AuthorizationPolicyBuilder(
         JwtBearerDefaults.AuthenticationScheme)
-    .RequireAuthenticatedUser()
-    .Build();
+        .RequireAuthenticatedUser()
+        .Build();
+        
+    options.DefaultPolicy = authenticatedPolicy;
+    options.FallbackPolicy = authenticatedPolicy;
 });
 
 builder.Services.AddSingleton<IAuthorizationPolicyProvider, SkemaAuthorizationPolicyProvider>();
@@ -84,7 +87,7 @@ builder.Services.AddRateLimiter(options =>
 
     options.OnRejected = async (context, cancellationToken) =>
     {
-        context.HttpContext.Response.WriteAsJsonAsync(
+        await context.HttpContext.Response.WriteAsJsonAsync(
             new
             {
                 status = StatusCodes.Status429TooManyRequests,
