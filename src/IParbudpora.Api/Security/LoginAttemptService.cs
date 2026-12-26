@@ -57,7 +57,8 @@ public sealed class LoginAttemptService : ILoginAttemptService
             var now = DateTimeOffset.UtcNow;
             if (!_cache.TryGetValue(key, out AttemptState? state) ||
                 state is null ||
-                state.WindowStartedAtUtc + FailureWindow <= now)
+                state.WindowStartedAtUtc + FailureWindow <= now ||
+                (state.LockoutUntilUtc is { } expiredLockout && expiredLockout <= now))
             {
                 state = new AttemptState(now);
             }
