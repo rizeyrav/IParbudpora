@@ -44,8 +44,11 @@ public sealed class PostgresUserRepository : IUserRepository
         {
             userId ??= reader.GetInt32(0);
             pegawaiId = reader.GetGuid(1);
-            if(passwordHash is null && !reader.IsDBNull(2));
-
+            if(passwordHash is null && !reader.IsDBNull(2))
+            {
+                passwordHash = reader.GetString(2);
+            }
+            
             if(!reader.IsDBNull(3))
                 skemaIds.Add(reader.GetInt32(3));
         }

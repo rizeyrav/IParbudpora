@@ -22,16 +22,6 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 
-// Ujicoba Generate HashPassword
-// Console.Write("Masukkan password: ");
-// var password = Console.ReadLine();
-
-// if (string.IsNullOrWhiteSpace(password))
-//     throw new InvalidOperationException("Password wajib diisi.");
-
-// var hash = Pbkdf2PasswordVerifier.HashPassword(password);
-
-// Console.WriteLine(hash);
 
 var jwt = builder.Configuration
     .GetSection("Authentication:Jwt");
