@@ -23,11 +23,11 @@ public sealed class LoginHandler{
         var user = await _userRepository.GetByNipAsync(nip, cancellationToken);
 
         // Gunakan pesan yang sama untuk NIP yang tidak ditemukan dan password yang salah.
-        if (user is null ||
-            !_passwordVerifier.Verify(user.PasswordHash, command.Password))
-        {
-            throw new InvalidCredentialsException();
-        }
+        var isValid = _passwordVerifier.Verify(
+        user?.PasswordHash is { Length: > 0 } hash ? hash : _passwordVerifier.DummyHash,
+        command.Password);
+        if (user is null || !isValid)
+        throw new InvalidCredentialsException();
 
         var accessToken = await _accessTokenProvider.CreateAsync(user, cancellationToken);
 

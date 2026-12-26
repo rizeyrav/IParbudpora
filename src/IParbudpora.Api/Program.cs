@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
@@ -6,6 +7,7 @@ using IParbudpora.Api.Authorization;
 using IParbudpora.Api.Extensions;
 using IParbudpora.Api.Middleware;
 using IParbudpora.Api.Security;
+using IParbudpora.Api.Contracts.Responses;
 using IParbudpora.Application.Auth;
 using IParbudpora.Infrastructure.Auth;
 using IParbudpora.Infrastructure.DependencyInjection;
@@ -87,12 +89,17 @@ builder.Services.AddRateLimiter(options =>
 
     options.OnRejected = async (context, cancellationToken) =>
     {
-        await context.HttpContext.Response.WriteAsJsonAsync(
-            new
-            {
-                status = StatusCodes.Status429TooManyRequests,
-                title = "Terlalau banyak percobaan login, Silakan coba kembali beberapa saat"
-            }, cancellationToken);
+        var httpContext = context.HttpContext;
+        if(context.Lease.TryGetMetadata(MetadataName.RetryAfter, out var retryAfter))
+        httpContext.Response.Headers.RetryAfter =
+            ((int)retryAfter.TotalSeconds).ToString(CultureInfo.InvariantCulture);
+
+        await httpContext.Response.WriteAsJsonAsync(
+            ApiErrorResponse.Create(
+               StatusCodes.Status429TooManyRequests,
+               "Terlalu banyak percobaan login, Silakan coba kembali beberapa saat",
+               httpContext.TraceIdentifier), 
+               cancellationToken);
     };
 });
 

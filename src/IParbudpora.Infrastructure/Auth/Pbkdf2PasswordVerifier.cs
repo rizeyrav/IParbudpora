@@ -11,6 +11,7 @@ public sealed class Pbkdf2PasswordVerifier : IPasswordVerifier
     private const int MaximumIterations = 2_000_000;
     private const int SaltSize = 16;
     private const int HashSize = 32;
+    public string DummyHash { get; } = HashPassword(Guid.NewGuid().ToString("N"));
 
     
     public bool Verify(string passwordHash, string providedPassword)
