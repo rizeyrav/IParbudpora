@@ -54,8 +54,6 @@ $$;
 ALTER TABLE auth.user_skema
     ADD CONSTRAINT user_skema_pkey PRIMARY KEY (user_id, skema_id);
 
-ALTER TABLE auth.user_skema
-    ALTER COLUMN id DROP DEFAULT;
 
 DROP SEQUENCE IF EXISTS auth.user_skema_id_seq;
 
