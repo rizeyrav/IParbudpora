@@ -1,12 +1,11 @@
-<NsDepCopConfig>
+<NsDepCopConfig CodeIssueKind="Error">
 
   <Allowed From="*" To="*" />
 
   <Disallowed From="IParbudpora.Application.*" To="IParbudpora.Infrastructure.*" />
   <Disallowed From="IParbudpora.Application.*" To="IParbudpora.Api.*" />
 
-  <AnalyzerConfig>
-    <IssueKind Name="IllegalDependency" Severity="Error" />
-  </AnalyzerConfig>
+  <Disallowed From="IParbudpora.Domain.*" To="Npgsql.*" />
+  <Disallowed From="IParbudpora.Domain.*" To="Microsoft.AspNetCore.*" />
 
 </NsDepCopConfig>
