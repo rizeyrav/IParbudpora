@@ -2,7 +2,7 @@
 
   <Allowed From="*" To="*" />
 
-  <Disallowed From="IParbudpora.Infrastructure.*" To="IParbudpora.API.*" />
+  <Disallowed From="IParbudpora.Infrastructure.*" To="IParbudpora.Api.*" />
 
   <AnalyzerConfig>
     <IssueKind Name="IllegalDependency" Severity="Error" />

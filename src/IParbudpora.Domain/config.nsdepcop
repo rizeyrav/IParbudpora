@@ -4,7 +4,7 @@
 
   <Disallowed From="IParbudpora.Domain.*" To="IParbudpora.Application.*" />
   <Disallowed From="IParbudpora.Domain.*" To="IParbudpora.Infrastructure.*" />
-  <Disallowed From="IParbudpora.Domain.*" To="IParbudpora.API.*" />
+  <Disallowed From="IParbudpora.Domain.*" To="IParbudpora.Api.*" />
 
   <AnalyzerConfig>
     <IssueKind Name="IllegalDependency" Severity="Error" />
