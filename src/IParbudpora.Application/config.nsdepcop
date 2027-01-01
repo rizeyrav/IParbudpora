@@ -5,7 +5,7 @@
   <Disallowed From="IParbudpora.Application.*" To="IParbudpora.Infrastructure.*" />
   <Disallowed From="IParbudpora.Application.*" To="IParbudpora.Api.*" />
 
-  <Disallowed From="IParbudpora.Domain.*" To="Npgsql.*" />
-  <Disallowed From="IParbudpora.Domain.*" To="Microsoft.AspNetCore.*" />
+  <Disallowed From="IParbudpora.Application.*" To="Npgsql.*" />
+  <Disallowed From="IParbudpora.Application.*" To="Microsoft.AspNetCore.*" />
 
 </NsDepCopConfig>
