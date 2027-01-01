@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/IParbudpora.Api/IParbudpora.Api.csproj" />
+    <Project Path="src/IParbudpora.Application/IParbudpora.Application.csproj" />
+    <Project Path="src/IParbudpora.Domain/IParbudpora.Domain.csproj" />
+    <Project Path="src/IParbudpora.Infrastructure/IParbudpora.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/IParbudpora.Api.IntegrationTests/">
+    <Project Path="tests/IParbudpora.Api.IntegrationTests/IParbudpora.Api.IntegrationTests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/IParbudpora.Seed/IParbudpora.Seed.csproj" />
+  </Folder>
+</Solution>
