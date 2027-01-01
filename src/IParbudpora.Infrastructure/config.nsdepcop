@@ -1,0 +1,11 @@
+<NsDepCopConfig>
+
+  <Allowed From="*" To="*" />
+
+  <Disallowed From="IParbudpora.Infrastructure.*" To="IParbudpora.API.*" />
+
+  <AnalyzerConfig>
+    <IssueKind Name="IllegalDependency" Severity="Error" />
+  </AnalyzerConfig>
+
+</NsDepCopConfig>
